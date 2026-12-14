@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+<script>document.documentElement.classList.remove("no-js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>架空のカフェ「こもれび珈琲」｜自主制作のサンプルLP</title>
+<style>
+  :root{
+    --brown:#5b3a29; --brown-d:#3e2619; --cream:#fbf6ee; --beige:#f1e6d6;
+    --accent:#a35c24; --green:#6b8f5e; --text:#3a2c24; --muted:#7a6a5e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--text);background:var(--cream);line-height:1.8}
+  img,svg{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  .sample-bar{background:#2b2b2b;color:#fff;text-align:center;font-size:.85rem;padding:.45rem 1rem;letter-spacing:.05em}
+  .sample-bar strong{color:#ffd27a}
+  .sample-bar span{display:inline-block}
+
+  /* header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid #e6d9c6}
+  .nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem}
+  .logo{display:flex;white-space:nowrap;align-items:center;gap:.5rem;font-weight:700;font-size:1.15rem;color:var(--brown)}
+  .nav-links{display:flex;gap:1.4rem;list-style:none;font-size:.95rem}
+  .nav-links a:hover{color:var(--accent)}
+  .menu-btn{display:none;background:none;border:1px solid var(--brown);border-radius:6px;padding:.35rem .6rem;color:var(--brown);font-size:1.1rem;cursor:pointer}
+
+  /* hero */
+  .hero{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;padding:3.5rem 1.2rem 3rem}
+  .tag{display:inline-block;background:var(--beige);color:var(--brown);border:1px dashed var(--accent);border-radius:999px;padding:.15rem .8rem;font-size:.8rem;margin-bottom:1rem}
+  .hero h1{font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.35;color:var(--brown-d);margin-bottom:1rem}
+  .hero p{color:var(--muted);margin-bottom:1.6rem}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:.75rem 1.6rem;border-radius:999px;font-weight:700;transition:transform .2s,background .2s}
+  .btn:hover{background:#8f4f1e;transform:translateY(-2px)}
+  .hero-art{width:100%}.hero-art svg{width:100%}.hero-art{filter:drop-shadow(0 12px 18px rgba(91,58,41,.18))}
+  .steam{animation:steam 3s ease-in-out infinite;transform-origin:center bottom}
+  .steam.s2{animation-delay:1s}
+  @keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+
+  section[id]{scroll-margin-top:5rem}
+  section{padding:3.5rem 1.2rem}
+  .wrap{max-width:1080px;margin:auto}
+  .sec-title{text-align:center;margin-bottom:2rem}
+  .sec-title h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--brown-d)}
+  .sec-title span{display:block;font-size:.8rem;letter-spacing:.25em;color:#8f4f1e}
+  .info .sec-title span{color:#ffd9b0}
+
+  /* features */
+  .features{background:var(--beige)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .card{background:#fff;border-radius:16px;padding:1.6rem 1.3rem;text-align:center;box-shadow:0 4px 14px rgba(91,58,41,.08)}
+  .card svg{width:72px;margin:0 auto .8rem}
+  .card h3{color:var(--brown);margin-bottom:.4rem;font-size:1.1rem}
+  .card p{font-size:.93rem;color:var(--muted)}
+
+  /* menu */
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem}
+  .menu-item{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dotted #cdbba5;padding:.9rem 0}
+  .menu-item .name{font-weight:700}
+  .menu-item .desc{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
+  .menu-item .price{white-space:nowrap;color:#8f4f1e;font-weight:700}
+  .note{text-align:center;font-size:.85rem;color:var(--muted);margin-top:1.4rem}
+
+  /* about */
+  .about .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;align-items:center}
+  .about p+p{margin-top:1rem}
+
+  /* info */
+  .info{background:var(--brown);color:#fbf6ee}
+  .info .sec-title h2{color:#fff}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .info table{width:100%;border-collapse:collapse}
+  .info th,.info td{text-align:left;padding:.6rem .4rem;border-bottom:1px solid rgba(255,255,255,.2);font-weight:400;vertical-align:top}
+  .info th{width:6em;color:#ffd9b0}
+  .map{background:#efe3d0;border-radius:16px;overflow:hidden;min-height:220px}
+  .contact-form{margin-top:1.5rem;display:grid;gap:.7rem}
+  .contact-form input,.contact-form textarea{width:100%;padding:.65rem .8rem;border:1px solid #cdbba5;border-radius:8px;font:inherit;background:#fff}
+  .contact-form button{justify-self:start;border:none;cursor:pointer;font:inherit}
+  .form-msg{font-size:.9rem;color:#ffd27a;min-height:1.5em}
+
+  footer{text-align:center;padding:1.6rem 1rem;font-size:.85rem;background:var(--brown-d);color:#e8dccb}
+  .totop{position:fixed;right:1rem;bottom:1rem;width:44px;height:44px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+  .totop.show{opacity:1;pointer-events:auto}
+
+  .no-js .fade{opacity:1;transform:none}
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+  .fade.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}.steam{animation:none}}
+
+  /* mobile */
+  @media (max-width:768px){
+    .menu-btn{display:block}
+    .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid #e6d9c6}
+    .nav-links.open{display:flex}
+    .nav-links li a{display:block;padding:.9rem 1.2rem;border-top:1px solid #eee2d2}
+    .hero{grid-template-columns:1fr;padding-top:2rem;text-align:center}
+    .hero-art{max-width:320px;margin:auto}
+    .cards{grid-template-columns:1fr}
+    .menu-grid,.about .wrap,.info-grid{grid-template-columns:1fr}
+    .about .wrap svg{max-width:300px;margin:auto}
+    section{padding:2.6rem 1.1rem}
+  }
+  /* no-JS: show nav links, hide hamburger */
+  .no-js .nav-links{display:flex}
+  .no-js .menu-btn{display:none}
+</style>
+<noscript><style>
+  .nav-links{display:flex !important;position:static;flex-direction:row;flex-wrap:wrap;gap:.2rem 1rem}
+  .menu-btn{display:none !important}
+  .nav{flex-wrap:wrap}
+</style></noscript>
+</head>
+<body>
+<div class="sample-bar"><span>自主制作のサンプルです</span>｜<span>このページの「こもれび珈琲」は<strong>架空のカフェ</strong>です</span></div>
+
+<header class="site-header">
+  <nav class="nav" aria-label="メインメニュー">
+    <a href="#top" class="logo" aria-label="こもれび珈琲（架空のカフェ）">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f1e6d6"/><path d="M11 17h15v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7z" fill="#5b3a29"/><path d="M26 19h2a3 3 0 0 1 0 6h-2" fill="none" stroke="#5b3a29" stroke-width="2"/><path d="M16 8c-1 2 1 3 0 5M21 8c-1 2 1 3 0 5" fill="none" stroke="#c8763a" stroke-width="1.6" stroke-linecap="round"/></svg>
+      こもれび珈琲 <small style="font-weight:400;font-size:.7rem">（架空のカフェ）</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="メニューを開く">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">こだわり</a></li>
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#about">お店について</a></li>
+      <li><a href="#info">店舗情報</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <span class="tag">架空のカフェのサンプルページ</span>
+      <h1>木漏れ日のなかで、<br>ひと息つく時間を。</h1>
+      <p>自家焙煎のコーヒーと、季節の焼き菓子。ゆっくり過ごせる小さなカフェ「こもれび珈琲」へようこそ。</p>
+      <a href="#menu" class="btn">メニューを見る</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 340">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7c6"/><stop offset="1" stop-color="#f6d7ad"/></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="420" height="340" rx="24" fill="url(#sky)"/>
+        <circle cx="340" cy="70" r="34" fill="#fff3d6"/>
+        <!-- leaves -->
+        <g fill="#6b8f5e" opacity=".85">
+          <ellipse cx="40" cy="30" rx="34" ry="16" transform="rotate(-25 40 30)"/>
+          <ellipse cx="95" cy="18" rx="30" ry="14" transform="rotate(15 95 18)"/>
+          <ellipse cx="70" cy="60" rx="26" ry="12" transform="rotate(-10 70 60)"/>
+        </g>
+        <!-- window -->
+        <rect x="40" y="90" width="120" height="150" rx="6" fill="#fffaf0" stroke="#8a5a3b" stroke-width="6"/>
+        <line x1="100" y1="90" x2="100" y2="240" stroke="#8a5a3b" stroke-width="4"/>
+        <line x1="40" y1="165" x2="160" y2="165" stroke="#8a5a3b" stroke-width="4"/>
+        <!-- table -->
+        <rect x="0" y="280" width="420" height="60" fill="#c79a6b"/>
+        <rect x="0" y="276" width="420" height="8" fill="#a97b50"/>
+        <!-- cup -->
+        <ellipse cx="250" cy="284" rx="95" ry="14" fill="#fff" stroke="#e3d3bd" stroke-width="2"/>
+        <path d="M195 190h110v55a55 45 0 0 1-110 0z" fill="#fff" stroke="#d9c6ae" stroke-width="2"/>
+        <ellipse cx="250" cy="190" rx="55" ry="14" fill="#6f4326"/>
+        <ellipse cx="250" cy="190" rx="40" ry="9" fill="#8a5a3b"/>
+        <path d="M305 205h12a16 16 0 0 1 0 32h-14" fill="none" stroke="#d9c6ae" stroke-width="7"/>
+        <path class="steam" d="M232 170c-6-10 6-16 0-28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <path class="steam s2" d="M266 170c-6-10 6-16 0-28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <!-- pastry -->
+        <ellipse cx="120" cy="284" rx="48" ry="9" fill="#fff" stroke="#e3d3bd" stroke-width="2"/>
+        <path d="M85 278c5-22 65-22 70 0z" fill="#e2a85a"/>
+        <path d="M100 270c8-6 30-6 40 0" fill="none" stroke="#f6d7ad" stroke-width="3"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="sec-title fade"><span>FEATURES</span><h2>こもれび珈琲のこだわり</h2></div>
+      <div class="cards">
+        <div class="card fade">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#f1e6d6"/><ellipse cx="36" cy="38" rx="16" ry="22" fill="#6f4326"/><path d="M36 17c-6 10 6 20 0 42" fill="none" stroke="#f1e6d6" stroke-width="3"/></svg>
+          <h3>自家焙煎</h3>
+          <p>豆の個性に合わせて、店内で少量ずつ丁寧に焙煎しています。</p>
+        </div>
+        <div class="card fade">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#f1e6d6"/><path d="M16 44c4-16 36-16 40 0z" fill="#e2a85a"/><path d="M24 38c5-4 19-4 24 0" fill="none" stroke="#f6d7ad" stroke-width="3"/><ellipse cx="36" cy="46" rx="24" ry="4" fill="#fff"/></svg>
+          <h3>手作りの焼き菓子</h3>
+          <p>毎朝お店で焼き上げる、季節の素材を使ったお菓子をご用意しています。</p>
+        </div>
+        <div class="card fade">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#f1e6d6"/><path d="M36 16c12 8 16 18 12 28a14 14 0 0 1-24 0c-4-10 0-20 12-28z" fill="#6b8f5e"/><line x1="36" y1="30" x2="36" y2="56" stroke="#f1e6d6" stroke-width="2.5"/></svg>
+          <h3>くつろぎの空間</h3>
+          <p>木のぬくもりと窓からの光。読書やおしゃべりにぴったりの席です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-title fade"><span>MENU</span><h2>メニュー</h2></div>
+      <div class="menu-grid fade">
+        <div>
+          <div class="menu-item"><span class="name">ブレンドコーヒー<span class="desc">毎日の定番。すっきりとした後味</span></span><span class="price">¥000</span></div>
+          <div class="menu-item"><span class="name">カフェラテ<span class="desc">まろやかなミルクと合わせて</span></span><span class="price">¥000</span></div>
+          <div class="menu-item"><span class="name">季節のハーブティー<span class="desc">月替わりの香りをお楽しみください</span></span><span class="price">¥000</span></div>
+        </div>
+        <div>
+          <div class="menu-item"><span class="name">焼き立てスコーン<span class="desc">外はさっくり、中はしっとり</span></span><span class="price">¥000</span></div>
+          <div class="menu-item"><span class="name">季節のタルト<span class="desc">旬の果物をたっぷりと</span></span><span class="price">¥000</span></div>
+          <div class="menu-item"><span class="name">コーヒーとお菓子のセット<span class="desc">ドリンクと焼き菓子のお得なセット</span></span><span class="price">¥000</span></div>
+        </div>
+      </div>
+      <p class="note">※メニューと価格はサンプル用の架空のものです。</p>
+    </div>
+  </section>
+
+  <section class="about" id="about" style="background:#fff">
+    <div class="wrap">
+      <svg viewBox="0 0 320 240" aria-hidden="true" class="fade">
+        <rect width="320" height="240" rx="18" fill="#f6d7ad"/>
+        <rect x="40" y="80" width="240" height="130" fill="#fdf4e3" stroke="#8a5a3b" stroke-width="4"/>
+        <polygon points="25,85 160,30 295,85" fill="#8a5a3b"/>
+        <rect x="130" y="130" width="60" height="80" fill="#6f4326"/>
+        <circle cx="180" cy="172" r="3" fill="#ffd27a"/>
+        <rect x="60" y="120" width="50" height="45" fill="#fffaf0" stroke="#8a5a3b" stroke-width="3"/>
+        <rect x="210" y="120" width="50" height="45" fill="#fffaf0" stroke="#8a5a3b" stroke-width="3"/>
+        <rect x="110" y="92" width="100" height="22" rx="4" fill="#6b8f5e"/>
+        <text x="160" y="108" text-anchor="middle" font-size="13" fill="#fff" font-family="sans-serif">こもれび珈琲</text>
+      </svg>
+      <div class="fade">
+        <div class="sec-title" style="text-align:left"><span>ABOUT</span><h2>お店について</h2></div>
+        <p>「こもれび珈琲」は、忙しい毎日の中で少しだけ立ち止まり、ほっとできる場所をつくりたいという思いから生まれた、という設定の架空のカフェです。</p>
+        <p>このページは、ランディングページ制作の自主制作サンプルとして作成しました。店名・メニュー・所在地などはすべて架空のものです。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="info">
+    <div class="wrap">
+      <div class="sec-title fade"><span>INFORMATION</span><h2>店舗情報・お問い合わせ</h2></div>
+      <div class="info-grid">
+        <div class="fade">
+          <table>
+            <tr><th>店名</th><td>こもれび珈琲（架空のカフェ）</td></tr>
+            <tr><th>営業時間</th><td>9:00〜18:00（サンプル）</td></tr>
+            <tr><th>定休日</th><td>火曜日（サンプル）</td></tr>
+            <tr><th>所在地</th><td>架空の住所のため記載なし</td></tr>
+            <tr><th>電話</th><td>架空のため記載なし</td></tr>
+          </table>
+          <form class="contact-form" id="contactForm" novalidate>
+            <label for="name">お名前</label>
+            <input id="name" name="name" type="text" autocomplete="off">
+            <label for="msg">お問い合わせ内容</label>
+            <textarea id="msg" name="msg" rows="3"></textarea>
+            <button type="submit" class="btn">送信する（サンプル）</button>
+            <p class="form-msg" id="formMsg" role="status"></p>
+          </form>
+        </div>
+        <div class="map fade">
+          <svg viewBox="0 0 400 300" role="img" aria-label="地図の代わりのイラスト">
+            <rect width="400" height="300" fill="#e9f0df"/>
+            <path d="M0 120h400M0 220h400M120 0v300M280 0v300" stroke="#fff" stroke-width="18"/>
+            <path d="M0 40 L400 260" stroke="#cfe0f2" stroke-width="14"/>
+            <circle cx="280" cy="120" r="18" fill="#c8763a"/>
+            <circle cx="280" cy="120" r="7" fill="#fff"/>
+            <text x="280" y="95" text-anchor="middle" font-size="14" fill="#5b3a29" font-family="sans-serif">こもれび珈琲（架空）</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>自主制作のサンプルです。掲載している「こもれび珈琲」は架空のカフェであり、実在の店舗・団体とは関係ありません。</p>
+</footer>
+
+<button class="totop" id="toTop" aria-label="ページ上部へ戻る">↑</button>
+
+<script>
+(function(){
+  // mobile nav
+  var btn = document.getElementById('menuBtn');
+  var links = document.getElementById('navLinks');
+  btn.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  });
+  links.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  });
+
+  // fade-in on scroll
+  var fades = document.querySelectorAll('.fade');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    fades.forEach(function(el){ io.observe(el); });
+  } else {
+    fades.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // back to top
+  var top = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){ top.classList.toggle('show', window.scrollY > 400); }, { passive: true });
+  top.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // sample form: never sends anything
+  var form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var msg = document.getElementById('formMsg');
+    var name = document.getElementById('name').value.trim();
+    var body = document.getElementById('msg').value.trim();
+    msg.textContent = (!name || !body)
+      ? 'お名前とお問い合わせ内容を入力してください。'
+      : 'これはサンプルページのため、送信は行われません。';
+  });
+})();
+</script>
+</body>
+</html>
